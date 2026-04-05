@@ -46,9 +46,9 @@ const Dashboard = () => {
     const checkEligibility = async (voterId) => {
         try {
             const res = await axios.get(`http://localhost:5000/api/voters/${voterId}/eligibility`);
-            alert(`Eligibility Engine Output:\n\n${res.data.message}`);
+            alert(`[SYS_RESPONSE]: ${res.data.message}`);
         } catch (err) {
-            alert('Error checking eligibility. Backend might be unreachable.');
+            alert('[ERR] Verification server isolated.');
         }
     };
 
@@ -56,10 +56,10 @@ const Dashboard = () => {
         setGenerating(true);
         try {
             const res = await axios.post('http://localhost:5000/api/generate-data', { count: 3 });
-            alert(res.data.message);
+            alert(`[GEN_ROUTINE] ${res.data.message}`);
             fetchVoters();
         } catch (err) {
-            alert('Data generation failed.');
+            alert('[ERR] Synthesizer routine failed.');
         } finally {
             setGenerating(false);
         }
@@ -74,113 +74,131 @@ const Dashboard = () => {
 
     return (
         <div className="animate-fade-in-up">
-            <div className="flex justify-between items-end mb-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 border-b border-gray-800 pb-4">
                 <div>
-                    <h2 className="text-3xl font-bold text-slate-800 tracking-tight mb-2">Citizen Directory</h2>
-                    <p className="text-slate-500 text-sm">Review, verify, and monitor voter registrations across polling zones.</p>
+                    <h2 className="text-2xl font-black text-gray-100 uppercase tracking-widest"><span className="text-emerald-500 mr-2">_</span>Master_Records</h2>
+                    <p className="text-gray-500 text-xs tracking-widest uppercase mt-1">Live Feed // Citizen DB Scan</p>
                 </div>
                 <button
                     onClick={generateAIMockData} disabled={generating}
-                    className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-4 py-2.5 rounded-xl font-semibold shadow-lg shadow-indigo-200 transition-all transform hover:scale-105"
+                    className="border border-emerald-500 text-emerald-400 bg-emerald-950/20 px-5 py-2 hover:bg-emerald-500 hover:text-black uppercase text-xs tracking-widest font-bold transition-all disabled:opacity-50 flex items-center gap-2"
                 >
-                    {generating ? 'Processing...' : '✨ Gen-AI Data Stream'}
+                    {generating ? 'SYNTHESIZING_DATA...' : '> FORGE_MOCK_DATA'}
                 </button>
             </div>
 
-            <form onSubmit={handleSearch} className="mb-8 flex gap-3">
+            <form onSubmit={handleSearch} className="mb-8 flex gap-2">
                 <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                        </svg>
+                        <span className="text-emerald-500 font-bold">></span>
                     </div>
                     <input
                         type="text"
-                        placeholder="Search by 12-digit Aadhaar or Name..."
-                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-sm font-medium"
+                        placeholder="ENTER_QUERY (UID OR ALIAS)..."
+                        className="w-full pl-10 pr-4 py-3 bg-gray-950 border border-gray-800 text-gray-100 placeholder-gray-700 outline-none focus:border-emerald-500 focus:bg-[#030712] transition-colors uppercase text-sm tracking-wider font-bold shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
                 </div>
-                <button type="submit" className="bg-slate-800 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-900 transition-colors shadow-md">
-                    Search
+                <button type="submit" className="bg-gray-800 text-gray-300 border border-gray-700 px-6 py-3 uppercase text-sm font-bold hover:bg-gray-700 hover:text-white transition-colors tracking-widest">
+                    EXECUTE
                 </button>
             </form>
 
             {loading ? (
-                <div className="py-20 flex justify-center items-center">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+                <div className="py-32 flex flex-col justify-center items-center gap-4">
+                    <div className="w-10 h-10 border-2 border-t-emerald-500 border-gray-800 rounded-full animate-spin"></div>
+                    <div className="text-emerald-500 text-xs tracking-[0.3em] uppercase">Connecting DB_</div>
                 </div>
             ) : voters.length === 0 ? (
-                <div className="py-20 text-center border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50">
-                    <div className="text-4xl mb-3">📭</div>
-                    <h3 className="text-lg font-bold text-slate-700">No Citizen Records Found</h3>
-                    <p className="text-slate-500 mt-1">Try generating mock data using the top right button.</p>
+                <div className="py-24 text-center border border-dashed border-gray-800 bg-gray-950/50">
+                    <div className="text-4xl mb-4 text-gray-700">[]</div>
+                    <h3 className="text-sm tracking-widest font-bold text-gray-500 uppercase">NULL_POINTER_EXCEPTION</h3>
+                    <p className="text-gray-600 text-xs mt-2 uppercase tracking-wide">No viable records matched parameters</p>
                 </div>
             ) : (
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden animate-fade-in-up">
-                    <div className="p-8">
-                        <div className="flex justify-between items-start mb-6 pb-6 border-b border-slate-100">
+                <div className="bg-[#030712] border border-gray-800 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] animate-fade-in-up">
+                    <div className="p-6 md:p-8">
+                        <div className="flex justify-between items-start mb-8 border-b border-gray-800 pb-6">
                             <div>
-                                <div className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">Citizen File: #{currentRecord.VoterID}</div>
-                                <h3 className="text-3xl font-extrabold text-slate-800">{currentRecord.Name}</h3>
+                                <div className="text-[10px] font-black text-cyan-500 uppercase tracking-[0.3em] mb-2 flex items-center gap-2">
+                                    <div className="w-1.5 h-1.5 bg-cyan-500 animate-pulse"></div>
+                                    FILE_INDEX: {currentRecord.VoterID.toString().padStart(5, '0')}
+                                </div>
+                                <h3 className="text-3xl font-black text-gray-100 uppercase tracking-wide">{currentRecord.Name}</h3>
                             </div>
-                            <span className={`px-4 py-1.5 rounded-full text-sm font-bold shadow-sm flex items-center gap-2 ${currentRecord.AppStatus === 'Approved' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' :
-                                    currentRecord.AppStatus === 'Rejected' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-amber-100 text-amber-700 border border-amber-200'
-                                }`}>
-                                <div className={`w-2 h-2 rounded-full ${currentRecord.AppStatus === 'Approved' ? 'bg-emerald-500' : currentRecord.AppStatus === 'Rejected' ? 'bg-rose-500' : 'bg-amber-500'}`}></div>
-                                {currentRecord.AppStatus || 'Pending Application'}
-                            </span>
+                            <div className={`px-3 py-1 text-xs font-black uppercase tracking-widest border border-l-4 ${
+                                currentRecord.AppStatus === 'Approved' ? 'bg-emerald-950/30 text-emerald-400 border-emerald-500' :
+                                currentRecord.AppStatus === 'Rejected' ? 'bg-rose-950/30 text-rose-400 border-rose-500' : 'bg-amber-950/30 text-amber-400 border-amber-500'
+                            }`}>
+                                [ {currentRecord.AppStatus || 'PENDING'} ]
+                            </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                            <div className="space-y-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 mb-8">
+                            {/* Terminal like stat fields */}
+                            <div className="space-y-6 shrink-0">
                                 <div>
-                                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Aadhaar Identity</div>
-                                    <div className="text-lg font-mono font-medium text-slate-700 bg-slate-50 py-1 px-3 rounded inline-block mt-1 border border-slate-100">{currentRecord.AadhaarNumber}</div>
+                                    <div className="text-[10px] text-gray-600 uppercase tracking-widest flex items-center">
+                                        <div className="w-full h-[1px] bg-gray-800 mr-2 flex-grow"></div>
+                                        AADHAAR_HASH
+                                    </div>
+                                    <div className="text-lg font-bold text-gray-300 mt-2 bg-gray-900 border border-gray-800 px-3 py-1.5 inline-block opacity-90 shadow-inner">
+                                        {currentRecord.AadhaarNumber.match(/.{1,4}/g)?.join('-') || currentRecord.AadhaarNumber}
+                                    </div>
                                 </div>
                                 <div>
-                                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Secure Email</div>
-                                    <div className="text-base font-medium text-slate-800 mt-1">{currentRecord.Email || 'Unregistered'}</div>
+                                    <div className="text-[10px] text-gray-600 uppercase tracking-widest flex items-center">
+                                        <div className="w-full h-[1px] bg-gray-800 mr-2 flex-grow"></div>
+                                        COM_LINK
+                                    </div>
+                                    <div className="text-sm font-bold text-gray-400 mt-2 lowercase">{currentRecord.Email || '<NULL_ADDR>'}</div>
                                 </div>
                             </div>
-                            <div className="space-y-5">
+                            
+                            <div className="space-y-6">
                                 <div>
-                                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Date of Birth</div>
-                                    <div className="text-base font-medium text-slate-800 mt-1">{new Date(currentRecord.DateOfBirth).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                                    <div className="text-[10px] text-gray-600 uppercase tracking-widest flex items-center">
+                                        <div className="w-full h-[1px] bg-gray-800 mr-2 flex-grow"></div>
+                                        DOB_STAMP
+                                    </div>
+                                    <div className="text-sm font-bold text-gray-400 mt-2">{new Date(currentRecord.DateOfBirth).toISOString().split('T')[0]}</div>
                                 </div>
                                 <div>
-                                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Designated Polling Station</div>
-                                    <div className="text-base font-medium text-slate-800 mt-1 flex items-center gap-2">
-                                        <svg className="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" /></svg>
-                                        {currentRecord.Station || 'Unassigned / Needs Verification'}
+                                    <div className="text-[10px] text-gray-600 uppercase tracking-widest flex items-center">
+                                        <div className="w-full h-[1px] bg-gray-800 mr-2 flex-grow"></div>
+                                        BASE_STATION
+                                    </div>
+                                    <div className="text-sm font-bold text-emerald-400 mt-2 uppercase tracking-wide flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        {currentRecord.Station || 'UNASSIGNED_LOC'}
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex gap-4">
+                        <div className="mt-8 pt-6 border-t border-gray-800">
                             <button
                                 onClick={() => checkEligibility(currentRecord.VoterID)}
-                                className="flex items-center gap-2 bg-indigo-50 text-indigo-700 border border-indigo-200 px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-600 hover:text-white transition-all"
+                                className="border border-cyan-500/50 bg-cyan-950/20 text-cyan-400 px-6 py-2.5 hover:bg-cyan-500 hover:text-black uppercase text-xs font-black tracking-widest transition-colors flex items-center gap-3 w-full justify-center md:justify-start md:w-auto"
                             >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                                Run AI Eligibility Rules Engine
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="square" strokeLinejoin="miter" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                > INITIATE_CORE_CHECKS
                             </button>
                         </div>
                     </div>
 
-                    <div className="bg-slate-50 border-t border-slate-200 p-4 flex justify-between items-center px-8">
-                        <div className="flex gap-2">
-                            <button onClick={handleFirst} disabled={currentIndex === 0} className="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-bold disabled:opacity-40 transition-colors">First</button>
-                            <button onClick={handlePrev} disabled={currentIndex === 0} className="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-bold disabled:opacity-40 transition-colors">Prev</button>
+                    <div className="bg-gray-950 border-t border-gray-800 p-4 flex justify-between items-center px-4 md:px-8 shadow-inner font-mono">
+                        <div className="flex gap-1 md:gap-2">
+                            <button onClick={handleFirst} disabled={currentIndex === 0} className="px-3 py-1 bg-gray-900 border border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-white text-xs font-bold disabled:opacity-30 disabled:hover:bg-gray-900 transition-colors uppercase">&lt;&lt;</button>
+                            <button onClick={handlePrev} disabled={currentIndex === 0} className="px-3 py-1 bg-gray-900 border border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-white text-xs font-bold disabled:opacity-30 disabled:hover:bg-gray-900 transition-colors uppercase">&lt; PREV</button>
                         </div>
-                        <div className="text-sm font-bold text-slate-400 bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm">
-                            {currentIndex + 1} <span className="text-slate-300 font-normal">/</span> {voters.length}
+                        <div className="text-[10px] md:text-xs font-black tracking-[0.2em] text-emerald-500 bg-gray-900 px-3 py-1 border border-emerald-900/50">
+                            {String(currentIndex + 1).padStart(3, '0')} <span className="text-gray-600 px-1">/</span> {String(voters.length).padStart(3, '0')}
                         </div>
-                        <div className="flex gap-2">
-                            <button onClick={handleNext} disabled={currentIndex === voters.length - 1} className="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-bold disabled:opacity-40 transition-colors">Next</button>
-                            <button onClick={handleLast} disabled={currentIndex === voters.length - 1} className="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-bold disabled:opacity-40 transition-colors">Last</button>
+                        <div className="flex gap-1 md:gap-2">
+                            <button onClick={handleNext} disabled={currentIndex === voters.length - 1} className="px-3 py-1 bg-gray-900 border border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-white text-xs font-bold disabled:opacity-30 disabled:hover:bg-gray-900 transition-colors uppercase">NEXT &gt;</button>
+                            <button onClick={handleLast} disabled={currentIndex === voters.length - 1} className="px-3 py-1 bg-gray-900 border border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-white text-xs font-bold disabled:opacity-30 disabled:hover:bg-gray-900 transition-colors uppercase">&gt;&gt;</button>
                         </div>
                     </div>
                 </div>

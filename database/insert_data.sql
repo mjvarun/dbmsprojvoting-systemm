@@ -1,47 +1,47 @@
 -- insert_data.sql
 -- "Golden" Dataset
--- Realistic Tamil Nadu Region Records (Chennai, Coimbatore, Salem)
+-- Realistic Karnataka Region Records (Bengaluru, Mysuru, Mangaluru)
 
 USE VotersRegistrationDB;
 
 -- Insert POLLING STATIONS
 INSERT INTO POLLING_STATION (LocationName, City, Pincode) VALUES 
-('Anna University Main Campus Block', 'Chennai', '600025'),
-('PSG Tech Block A', 'Coimbatore', '641004'),
-('Sona College Main Hall', 'Salem', '636005'),
-('Govt Higher Sec School, Dharmapuri', 'Dharmapuri', '636701');
+('Vidhana Soudha North Block', 'Bengaluru', '560001'),
+('NITK Main Campus Hall', 'Mangaluru', '575025'),
+('Mysore University Block C', 'Mysuru', '570005'),
+('Govt Pre-University College, Hubballi', 'Hubballi', '580020');
 
 -- Insert ELECTIONS
 INSERT INTO ELECTION (ElectionName, ElectionDate) VALUES 
-('Tamil Nadu State Assembly Election 2026', '2026-04-15'),
-('Local Body Elections Phase 1', '2026-10-20');
+('Karnataka State Assembly Election 2026', '2026-05-10'),
+('BBMP Local Body Elections', '2026-11-15');
 
 -- Insert CANDIDATES (Referencing ElectionID)
 INSERT INTO CANDIDATE (Name, Party, ElectionID) VALUES 
-('Karthik S', 'DMK', 1),
-('Priya M', 'AIADMK', 1),
-('Ramesh K', 'BJP', 1),
-('Anand V', 'Independent', 2),
-('Muthuselvam R', 'DMK', 2);
+('Siddaramaiah K', 'CONGRESS', 1),
+('Basavaraj B', 'BJP', 1),
+('Kumaraswamy H', 'JDS', 1),
+('Priya R', 'Independent', 2),
+('Sanjay Patil', 'BJP', 2);
 
 -- Insert VOTERS (Referencing StationID)
 -- All DoB are calculated to be before 2008-03-24 to satisfy the CHECK constraints
 INSERT INTO VOTER (AadhaarNumber, Name, Email, DateOfBirth, StationID) VALUES 
-('123456789012', 'Arjun Kumar', 'arjun.k@example.com', '1995-08-15', 4),
-('987654321098', 'Meena R', 'meena.r@example.com', '1988-12-05', 3),
-('456123789456', 'Vijay Sethupathi', 'vijay.s@example.com', '2000-02-21', 2),
-('789456123789', 'Kavitha N', 'kavitha.n@example.com', '1975-11-10', 1),
-('321654987321', 'Dinesh M', 'dinesh.m@example.com', '2005-05-30', 2),
-('112233445566', 'Senthil Velan', 'senthil.v@example.com', '1992-04-12', 1);
+('234567890123', 'Rahul Sharma', 'rahul.s@example.com', '1990-07-22', 1),
+('876543210987', 'Neha Gowda', 'neha.g@example.com', '1985-11-12', 3),
+('561237894561', 'Yash V', 'yash.v@example.com', '1998-03-15', 2),
+('894561237894', 'Ananya Prasad', 'ananya.p@example.com', '1979-09-08', 4),
+('216549873216', 'Prajwal D', 'prajwal.d@example.com', '2004-12-25', 1),
+('223344556677', 'Kiran Kumar', 'kiran.k@example.com', '1993-01-30', 2);
 
 -- Insert REGISTRATION_APPLICATIONS (Referencing VoterID)
 INSERT INTO REGISTRATION_APPLICATION (VoterID, Status, Reason) VALUES 
-(1, 'Approved', 'All documents verified properly'),
-(2, 'Approved', 'Verified through block office'),
-(3, 'Pending', 'Awaiting Aadhaar biometric linkage confirmation'),
-(4, 'Rejected', 'Duplicate application found in the system'),
-(5, 'Approved', 'Verified'),
-(6, 'Rejected', 'Address proof mismatch');
+(1, 'Approved', 'Identity and address verified'),
+(2, 'Approved', 'Verified through regional office'),
+(3, 'Pending', 'Awaiting Aadhaar link confirmation'),
+(4, 'Rejected', 'Invalid address proof provided'),
+(5, 'Approved', 'Verified completely'),
+(6, 'Rejected', 'Age verification failed during audit');
 
 -- Insert VOTES (Referencing VoterID, CandidateID, ElectionID)
 -- Ensuring Voter voted for a Candidate standing in that Election
@@ -49,4 +49,4 @@ INSERT INTO VOTE (VoterID, CandidateID, ElectionID) VALUES
 (1, 1, 1),
 (2, 2, 1),
 (5, 3, 1),
-(5, 4, 2); -- Dinesh M voting in the Local Body Election too
+(5, 4, 2); -- Prajwal D voting in the municipal election too

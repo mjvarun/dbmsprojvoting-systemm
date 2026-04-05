@@ -3,60 +3,70 @@ import Dashboard from './components/Dashboard';
 import DMLForm from './components/DMLForm';
 
 function App() {
-    const [activeTab, setActiveTab] = useState('dashboard');
+    const [activeView, setActiveView] = useState('sys_dash');
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-blue-50 text-slate-800 font-sans">
-            <header className="bg-white shadow-sm border-b border-indigo-100 sticky top-0 z-10">
-                <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
-                        <div className="bg-indigo-600 text-white p-2 rounded-lg shadow-lg">
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        <div className="min-h-screen bg-gray-950 text-gray-300 font-mono flex flex-col">
+            {/* Top HUD */}
+            <header className="bg-gray-900 border-b-2 border-emerald-500/50 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-cyan-500"></div>
+                <div className="max-w-screen-2xl mx-auto px-8 py-5 flex flex-wrap justify-between items-center gap-4">
+                    <div className="flex flex-col">
+                        <div className="flex items-center gap-3">
+                            <svg className="w-8 h-8 text-emerald-400 animate-pulse" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="square" strokeLinejoin="miter" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                            <h1 className="text-3xl font-black text-gray-100 tracking-widest uppercase">E-Ballot<span className="text-emerald-500">Matrix</span></h1>
                         </div>
-                        <div>
-                            <h1 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 tracking-tight">VoterCore</h1>
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest mt-0.5">Registration Management System</p>
-                        </div>
+                        <p className="text-xs text-gray-500 tracking-[0.2em] uppercase mt-1 pl-11">Encrypted Registration Protocol</p>
                     </div>
-                    <div className="text-right hidden md:block">
-                        <div className="text-sm font-bold text-slate-700">Divyesh Sadhasivam <span className="text-indigo-500">24BAI1252</span></div>
-                        <div className="text-xs text-slate-500 mt-1 font-medium bg-slate-100 px-2 py-0.5 rounded-full inline-block">BCSE302L - Dr. Rajesh M</div>
+                    
+                    <div className="text-right border-r-4 border-emerald-500 pr-4">
+                        <div className="text-sm font-bold text-gray-300 uppercase tracking-widest">Operator: <span className="text-emerald-400">varun MJ</span></div>
+                        <div className="text-xs text-cyan-500 mt-1 uppercase tracking-widest bg-gray-950/50 px-2 py-1 inline-block border border-cyan-900/50">ID: 24BAI1354 // REGION: KA</div>
                     </div>
                 </div>
+                
+                {/* Horizontal Nav */}
+                <nav className="bg-gray-950/80 border-t border-gray-800">
+                    <div className="max-w-screen-2xl mx-auto px-8 flex gap-1">
+                        <button 
+                            onClick={() => setActiveView('sys_dash')}
+                            className={`px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-200 border-b-2 ${activeView === 'sys_dash' ? 'border-emerald-400 bg-gray-900/80 text-emerald-400 shadow-[inset_0_-2px_10px_rgba(52,211,153,0.1)]' : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-gray-900/50'}`}
+                        >
+                            > Data_Grid
+                        </button>
+                        <button 
+                            onClick={() => setActiveView('dml_exec')}
+                            className={`px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-200 border-b-2 ${activeView === 'dml_exec' ? 'border-emerald-400 bg-gray-900/80 text-emerald-400 shadow-[inset_0_-2px_10px_rgba(52,211,153,0.1)]' : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-gray-900/50'}`}
+                        >
+                            > Execute_DML
+                        </button>
+                        <button 
+                            onClick={() => setActiveView('c_roster')}
+                            className={`px-8 py-3 text-sm font-bold tracking-widest uppercase transition-all duration-200 border-b-2 ${activeView === 'c_roster' ? 'border-emerald-400 bg-gray-900/80 text-emerald-400 shadow-[inset_0_-2px_10px_rgba(52,211,153,0.1)]' : 'border-transparent text-gray-500 hover:text-gray-300 hover:bg-gray-900/50'}`}
+                        >
+                            > Candidate_Index
+                        </button>
+                    </div>
+                </nav>
             </header>
 
-            <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-8">
-                <nav className="w-full md:w-64 flex flex-col gap-2 shrink-0">
-                    <button
-                        className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-semibold transition-all duration-300 ${activeTab === 'dashboard' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200 translate-x-1' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-100 shadow-sm'}`}
-                        onClick={() => setActiveTab('dashboard')}
-                    >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                        System Dashboard
-                    </button>
-                    <button
-                        className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-semibold transition-all duration-300 ${activeTab === 'dml' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200 translate-x-1' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-100 shadow-sm'}`}
-                        onClick={() => setActiveTab('dml')}
-                    >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        Manage Records
-                    </button>
-                    <button
-                        className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-semibold transition-all duration-300 ${activeTab === 'candidates' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200 translate-x-1' : 'bg-white text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-100 shadow-sm'}`}
-                        onClick={() => setActiveTab('candidates')}
-                    >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                        Candidate Roster
-                    </button>
-                </nav>
+            {/* Terminal Main Area */}
+            <main className="flex-grow max-w-screen-2xl w-full mx-auto p-4 md:p-8 relative">
+                <div className="absolute top-0 left-4 w-[1px] h-full bg-gray-800/50"></div>
+                <div className="absolute top-0 right-4 w-[1px] h-full bg-gray-800/50"></div>
+                
+                <div className="bg-[#050b14] border border-gray-800 p-6 md:p-10 min-h-[600px] shadow-[0_0_30px_rgba(0,0,0,0.8)] relative">
+                    {/* Corner accents */}
+                    <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-emerald-500/80"></div>
+                    <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-emerald-500/80"></div>
+                    <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-emerald-500/80"></div>
+                    <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-emerald-500/80"></div>
 
-                {/* Main Content Area */}
-                <main className="flex-grow bg-white p-8 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 min-h-[600px]">
-                    {activeTab === 'dashboard' && <Dashboard />}
-                    {activeTab === 'dml' && <DMLForm />}
-                    {activeTab === 'candidates' && <CandidatesView />}
-                </main>
-            </div>
+                    {activeView === 'sys_dash' && <Dashboard />}
+                    {activeView === 'dml_exec' && <DMLForm />}
+                    {activeView === 'c_roster' && <CandidatesView />}
+                </div>
+            </main>
         </div>
     );
 }
@@ -71,50 +81,40 @@ const CandidatesView = () => {
             .then(data => { setCandidates(data); setLoading(false); });
     }, []);
 
-    const getPartySymbol = (party) => {
-        const p = party.toUpperCase();
-        if (p.includes('DMK')) return '☀️';
-        if (p.includes('AIADMK')) return '🌿';
-        if (p.includes('BJP')) return '🪷';
-        if (p.includes('INC') || p.includes('CONGRESS')) return '✋';
-        return '👤';
-    }
-
     if (loading) return (
-        <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+        <div className="flex flex-col items-center justify-center py-32 space-y-4">
+            <div className="w-24 h-[2px] bg-gray-800 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-full bg-emerald-500 animate-[pulse_1s_ease-in-out_infinite]"></div>
+            </div>
+            <div className="text-emerald-500 text-xs tracking-[0.3em] uppercase">Fetching Sub-Routines_</div>
         </div>
     );
 
     return (
         <div className="animate-fade-in-up">
-            <h2 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600 mb-8">Registered Candidates</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="border-b border-gray-800 pb-4 mb-8 flex justify-between items-end">
+                <h2 className="text-2xl font-black text-gray-100 uppercase tracking-widest"><span className="text-emerald-500 mr-2">_</span>Index: Candidates</h2>
+                <div className="text-xs text-gray-500 tracking-widest uppercase">Load_Size: {candidates.length}</div>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {candidates.map(c => (
-                    <div key={c.CandidateID} className="bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 border border-slate-200 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 p-4 opacity-5 text-7xl transform group-hover:scale-110 transition-transform duration-500">
-                            {getPartySymbol(c.Party)}
-                        </div>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-md shadow-slate-200/50 text-indigo-500 border border-slate-100">
-                                {getPartySymbol(c.Party)}
-                            </div>
-                            <div>
-                                <h3 className="font-extrabold text-xl text-slate-800 tracking-tight">{c.Name}</h3>
-                                <div className="mt-1 inline-block px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-bold text-indigo-600 shadow-sm uppercase tracking-wide">
-                                    {c.Party}
-                                </div>
+                    <div key={c.CandidateID} className="bg-gray-950/80 border border-gray-800 p-5 group hover:border-emerald-500/50 transition-all duration-300 relative flex justify-between items-center hover:bg-gray-900">
+                        <div className="absolute left-0 top-0 w-1 h-full bg-gray-800 group-hover:bg-emerald-500 transition-colors"></div>
+                        <div className="pl-4">
+                            <h3 className="font-bold text-xl text-gray-200 tracking-wider">[{c.Name}]</h3>
+                            <div className="text-xs text-cyan-400 mt-2 font-black tracking-widest uppercase bg-cyan-950/30 inline-block px-2 py-1 border border-cyan-900/50">
+                                ORG :: {c.Party}
                             </div>
                         </div>
-                        <div className="text-sm font-medium text-slate-500 border-t border-slate-200 pt-4 mt-2 flex items-center gap-2">
-                            <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                            {c.ElectionName || 'Unassigned'}
+                        <div className="text-right">
+                            <div className="text-[10px] text-gray-600 tracking-[0.2em] uppercase mb-1">E_Zone Auth</div>
+                            <div className="text-xs font-bold text-gray-400 capitalize">{c.ElectionName || 'Null_PTR'}</div>
                         </div>
                     </div>
                 ))}
             </div>
         </div>
     );
-}
+};
 
 export default App;
