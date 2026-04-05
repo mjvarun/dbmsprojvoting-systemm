@@ -27,7 +27,7 @@ const DMLForm = () => {
         e.preventDefault();
         setMessage('EXECUTING TRANSACTIONS...');
 
-        const endpoint = entity === 'voter' ? 'http://localhost:5000/api/voters' : 'http://localhost:5000/api/candidates';
+        const endpoint = entity === 'voter' ? 'http://localhost:5001/api/voters' : 'http://localhost:5001/api/candidates';
 
         try {
             if (action === 'insert') {

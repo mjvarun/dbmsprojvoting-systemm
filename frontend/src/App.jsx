@@ -76,7 +76,7 @@ const CandidatesView = () => {
     const [loading, setLoading] = React.useState(true);
 
     React.useEffect(() => {
-        fetch('http://localhost:5000/api/candidates')
+        fetch('http://localhost:5001/api/candidates')
             .then(res => res.json())
             .then(data => { setCandidates(data); setLoading(false); });
     }, []);

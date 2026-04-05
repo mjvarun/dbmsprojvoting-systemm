@@ -15,7 +15,7 @@ const Dashboard = () => {
     const fetchVoters = async () => {
         setLoading(true);
         try {
-            const res = await axios.get('http://localhost:5000/api/voters');
+            const res = await axios.get('http://localhost:5001/api/voters');
             setVoters(res.data);
             setCurrentIndex(0);
         } catch (err) {
@@ -32,7 +32,7 @@ const Dashboard = () => {
             if (searchQuery.trim() === '') {
                 await fetchVoters();
             } else {
-                const res = await axios.get(`http://localhost:5000/api/voters/search?q=${searchQuery}`);
+                const res = await axios.get(`http://localhost:5001/api/voters/search?q=${searchQuery}`);
                 setVoters(res.data);
                 setCurrentIndex(0);
             }
@@ -45,7 +45,7 @@ const Dashboard = () => {
 
     const checkEligibility = async (voterId) => {
         try {
-            const res = await axios.get(`http://localhost:5000/api/voters/${voterId}/eligibility`);
+            const res = await axios.get(`http://localhost:5001/api/voters/${voterId}/eligibility`);
             alert(`[SYS_RESPONSE]: ${res.data.message}`);
         } catch (err) {
             alert('[ERR] Verification server isolated.');
@@ -55,7 +55,7 @@ const Dashboard = () => {
     const generateAIMockData = async () => {
         setGenerating(true);
         try {
-            const res = await axios.post('http://localhost:5000/api/generate-data', { count: 3 });
+            const res = await axios.post('http://localhost:5001/api/generate-data', { count: 3 });
             alert(`[GEN_ROUTINE] ${res.data.message}`);
             fetchVoters();
         } catch (err) {
